@@ -6,8 +6,12 @@ from sqlalchemy.orm import DeclarativeBase
 from core.config import settings
 
 
+database_url = settings.database_url
+if database_url.startswith(("postgres://", "postgresql://")):
+    database_url = "postgresql+asyncpg://" + database_url.split("://", 1)[1]
+
 engine = create_async_engine(
-    settings.database_url,
+    database_url,
     echo=settings.debug,
     connect_args={"check_same_thread": False} if "sqlite" in settings.database_url else {},
 )
