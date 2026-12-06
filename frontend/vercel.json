@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    {"source": "/api/:path*", "destination": "https://ai-powered-email-j56l.onrender.com/api/:path*"}
+  ]
+}
