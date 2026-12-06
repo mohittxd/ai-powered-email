@@ -1,0 +1,14 @@
+**/__pycache__/
+**/*.pyc
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+artifacts/
+.venv/
+venv/
+tests/
+sample_emails/
+test_e2e_phishing.eml

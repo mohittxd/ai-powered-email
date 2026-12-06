@@ -24,6 +24,8 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     setup_logging()
     logger.info("ForensicAI starting up…")
+    if not settings.debug and (len(settings.secret_key) < 32 or settings.secret_key.startswith("CHANGE_ME")):
+        raise RuntimeError("Set a strong SECRET_KEY for production")
     await init_db()
     os.makedirs(settings.upload_dir, exist_ok=True)
     logger.info("Database ready. Upload dir: %s", settings.upload_dir)
@@ -49,7 +51,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=["http://localhost:5173", "http://localhost:3000", settings.frontend_url.rstrip("/")],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
