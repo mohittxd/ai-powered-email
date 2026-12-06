@@ -4,6 +4,22 @@
 
 ---
 
+## 🌐 Live Website
+
+**[Launch Email Forensics](https://email-forensics-beta.vercel.app)**
+
+| Component | Platform | Live URL |
+| --- | --- | --- |
+| Frontend | Vercel (React + Vite) | [Open website](https://email-forensics-beta.vercel.app) |
+| Backend | Render (FastAPI + Docker) | [REST API](https://ai-powered-email-j56l.onrender.com) |
+| API Documentation | FastAPI / Swagger UI | [View API docs](https://ai-powered-email-j56l.onrender.com/docs) |
+| API Health Check | Render | [Check health](https://ai-powered-email-j56l.onrender.com/api/v1/health) |
+| Database | Render PostgreSQL 16 | Private connection |
+
+> The deployment uses free hosting plans. The backend may take a minute or more to wake after inactivity. The current free PostgreSQL database expires on January 5, 2027. Do not store sensitive or irreplaceable data in this demo environment. Google OAuth and Gmail integration require production callback configuration.
+
+---
+
 ## 🚀 Quickstart: Reproducible Docker Deployment
 
 To launch the complete platform (Frontend, FastAPI Backend, PostgreSQL Database, Healthchecks, and Automatic Schema Migrations) in containerized mode:
