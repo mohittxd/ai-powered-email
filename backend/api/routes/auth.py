@@ -143,7 +143,7 @@ async def login(
         }
 
     # 2. Fall back to demo users if not found in DB
-    if not user_data and email in DEMO_USERS:
+    if settings.debug and not user_data and email in DEMO_USERS:
         demo = DEMO_USERS[email]
         if verify_password(payload.password, demo["password_hash"]):
             user_data = {
